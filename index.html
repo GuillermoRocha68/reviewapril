@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: Review Activities</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js for PDF graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- html2pdf for generating PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f0fdfa; }
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.5s ease-in-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Dark Calendar Icon */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            filter: invert(1) brightness(0.2) sepia(1) hue-rotate(180deg) saturate(400%);
+            transform: scale(1.2);
+        }
+
+        /* Scrambled Words Styles */
+        .word-btn { transition: all 0.2s; }
+        .word-btn:hover { transform: scale(1.05); }
+        .word-bank { min-height: 50px; }
+        .answer-box { min-height: 50px; border: 2px dashed #cbd5e1; }
+        
+        /* Custom Radio Buttons */
+        .custom-radio:checked + label {
+            background-color: #6366f1;
+            color: white;
+            border-color: #6366f1;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-teal-300 selection:text-teal-900">
+
+    <!-- Navbar & Progress -->
+    <nav class="fixed top-0 w-full bg-white shadow-md z-50">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="font-bold text-xl text-indigo-700 flex items-center gap-2">
+                <i class="fas fa-graduation-cap"></i> Mr. Rocha's Class
+            </div>
+            <div class="text-sm font-semibold text-slate-500" id="header-student-info">
+                Welcome!
+            </div>
+        </div>
+        <div class="h-2 bg-slate-100 w-full">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-teal-400 to-indigo-500 transition-all duration-500" style="width: 0%;"></div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto pt-24 pb-20 px-4">
+        
+        <!-- INTRO PAGE -->
+        <div id="page-0" class="page active bg-white rounded-2xl shadow-xl p-8 border border-slate-100">
+            <div class="text-center mb-8">
+                <div class="inline-block p-4 rounded-full bg-indigo-50 text-indigo-600 mb-4">
+                    <i class="fas fa-book-open text-4xl"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-slate-800 mb-2">Mr. Rocha's English Class: Review Activities</h1>
+                <p class="text-slate-500">Please enter your details to begin the interactive worksheet.</p>
+            </div>
+
+            <div class="space-y-6 max-w-md mx-auto">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Full Name</label>
+                    <input type="text" id="student-name" class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-indigo-500 focus:ring-0 outline-none transition-colors" placeholder="Type your name here..." required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Date</label>
+                    <div class="relative">
+                        <input type="date" id="student-date" class="w-full px-4 py-3 rounded-lg border-2 border-slate-200 focus:border-indigo-500 focus:ring-0 outline-none transition-colors" required>
+                    </div>
+                </div>
+                <button onclick="startActivity()" class="w-full py-3 mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow-lg hover:shadow-indigo-500/30 transition-all">
+                    Start Activities <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ACTIVITY 1: Reading & Multiple Choice -->
+        <div id="page-1" class="page bg-white rounded-2xl shadow-xl p-8 border border-slate-100">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="bg-indigo-100 text-indigo-700 font-bold px-3 py-1 rounded-full text-sm">Activity 1</span>
+                <h2 class="text-2xl font-bold text-slate-800">Reading Comprehension</h2>
+            </div>
+            
+            <div class="bg-slate-50 p-6 rounded-xl text-slate-700 leading-relaxed mb-8 border border-slate-200 text-justify">
+                <h3 class="font-bold text-lg text-slate-900 mb-3">A Change of Habits</h3>
+                <p class="mb-3">Meet Leo. He is a fourteen-year-old student currently attending Oakridge High School. Leo has always been a relatively good student, enjoying subjects like Physical Education, Art, and even History. However, this semester, he is facing a massive challenge: he is failing his English class.</p>
+                <p class="mb-3">At the beginning of the school year, Leo thought English would be a breeze. He watched a lot of movies and played video games in English, so he assumed he wouldn't need to study much. Because of this overconfidence, he started ignoring the homework assignments. When the teacher, Mr. Rocha, gave the class reading materials, Leo would just skim through the pages instead of analyzing the vocabulary and grammar. He often procrastinated, leaving his essays until the night before they were due. As a result, his first few grades were disastrous.</p>
+                <p class="mb-3">Feeling completely overwhelmed, Leo's initial reaction was to give up. He felt embarrassed when he saw his classmates getting high marks while he struggled to understand the present perfect tense and complex sentence structures. He began to hate going to English class, often sitting at the back and avoiding eye contact with the teacher. His parents soon noticed his unusual behavior and the poor grades on his report card. They sat him down for a serious conversation about responsibility and the importance of a second language for his future.</p>
+                <p>Realizing that ignoring the problem wouldn't make it disappear, Leo decided it was time to change his attitude. The next day, he stayed after school and approached Mr. Rocha. He admitted his mistakes and asked for advice. Mr. Rocha was very supportive and suggested a new study strategy. He recommended that Leo practice reading for twenty minutes every day, make flashcards for new vocabulary, and most importantly, stop procrastinating on his writing assignments. It hasn't been easy, but Leo is already noticing a difference. He recently passed his latest grammar quiz, and for the first time in months, he feels a sense of accomplishment. He has learned that prior knowledge is never a substitute for hard work.</p>
+            </div>
+
+            <h3 class="font-bold text-lg mb-4"><i class="fas fa-tasks text-teal-500 mr-2"></i> Choose the correct answer:</h3>
+            <div id="act1-questions" class="space-y-6 mb-8">
+                <!-- Generated by JS -->
+            </div>
+
+            <div class="flex justify-between items-center border-t border-slate-100 pt-6 mt-6">
+                <button onclick="prevPage()" class="px-6 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-lg transition-colors">Back</button>
+                <button id="btn-check-act1" onclick="checkAct1()" class="px-6 py-2 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-lg shadow-lg shadow-teal-500/30 transition-all"><i class="fas fa-check-circle mr-2"></i>Check Answers</button>
+                <button onclick="nextPage()" class="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-lg shadow-indigo-500/30 transition-all">Next <i class="fas fa-arrow-right ml-2"></i></button>
+            </div>
+        </div>
+
+        <!-- ACTIVITY 2: Scrambled Sentences -->
+        <div id="page-2" class="page bg-white rounded-2xl shadow-xl p-8 border border-slate-100">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="bg-indigo-100 text-indigo-700 font-bold px-3 py-1 rounded-full text-sm">Activity 2</span>
+                <h2 class="text-2xl font-bold text-slate-800">Present Perfect Scramble</h2>
+            </div>
+            <p class="text-slate-600 mb-6">Click the words in the correct order to form complete sentences in the Present Perfect tense. Click the <i class="fas fa-volume-up text-teal-500"></i> button to hear the correct sentence.</p>
+
+            <div id="act2-container" class="space-y-8 mb-8">
+                <!-- Generated by JS -->
+            </div>
+
+            <div class="flex justify-between items-center border-t border-slate-100 pt-6 mt-6">
+                <button onclick="prevPage()" class="px-6 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-lg transition-colors">Back</button>
+                <button id="btn-check-act2" onclick="checkAct2()" class="px-6 py-2 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-lg shadow-lg shadow-teal-500/30 transition-all"><i class="fas fa-check-circle mr-2"></i>Check Answers</button>
+                <button onclick="nextPage()" class="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-lg shadow-indigo-500/30 transition-all">Next <i class="fas fa-arrow-right ml-2"></i></button>
+            </div>
+        </div>
+
+        <!-- ACTIVITY 3: Reading & True/False/Doesn't Say -->
+        <div id="page-3" class="page bg-white rounded-2xl shadow-xl p-8 border border-slate-100">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="bg-indigo-100 text-indigo-700 font-bold px-3 py-1 rounded-full text-sm">Activity 3</span>
+                <h2 class="text-2xl font-bold text-slate-800">News Report Analysis</h2>
+            </div>
+            
+            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 mb-8 font-serif text-slate-800">
+                <h1 class="text-3xl font-bold mb-2 text-center font-sans border-b-2 border-slate-300 pb-2">THE ELM STREET CHRONICLE</h1>
+                <h3 class="font-bold text-xl text-center mb-4 italic">Crime Wave Hits Elm Street: Mugging and Burglary Reported</h3>
+                <p class="mb-3">Residents of Elm Street are on high alert after two separate crimes occurred in the neighborhood within a 24-hour period. Local police are investigating a mugging and a residential burglary, though they currently believe the two incidents are unrelated.</p>
+                <p class="mb-3">The first incident, a mugging, took place on Tuesday evening at approximately 8:00 PM. Sarah Jenkins, a 35-year-old nurse, was walking her dog near the Elm Street Park when a man approached her from behind. The suspect snatched her purse, which contained her wallet, phone, and keys, before running away towards the downtown area. Jenkins was not physically harmed but was left deeply shaken. The suspect is described as a tall male wearing a dark hoodie and a blue baseball cap.</p>
+                <p>Just hours later, at around 2:30 AM on Wednesday, a burglary was reported at a house just three blocks away from the park. The homeowners, the Miller family, were asleep upstairs when the intruder broke in through a back window. The burglar stole a laptop, a television, and a small amount of cash. The family did not hear the break-in and only discovered the crime when they woke up at 7:00 AM. Police are urging anyone with security camera footage to come forward.</p>
+            </div>
+
+            <h3 class="font-bold text-lg mb-4"><i class="fas fa-tasks text-teal-500 mr-2"></i> Read the statements and select True, False, or Doesn't Say:</h3>
+            <div id="act3-questions" class="space-y-4 mb-8">
+                <!-- Generated by JS -->
+            </div>
+
+            <div class="flex justify-between items-center border-t border-slate-100 pt-6 mt-6">
+                <button onclick="prevPage()" class="px-6 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-lg transition-colors">Back</button>
+                <button id="btn-check-act3" onclick="checkAct3()" class="px-6 py-2 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-lg shadow-lg shadow-teal-500/30 transition-all"><i class="fas fa-check-circle mr-2"></i>Check Answers</button>
+                <button onclick="nextPage()" class="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-lg shadow-indigo-500/30 transition-all">Next <i class="fas fa-arrow-right ml-2"></i></button>
+            </div>
+        </div>
+
+        <!-- ACTIVITY 4: First Conditional -->
+        <div id="page-4" class="page bg-white rounded-2xl shadow-xl p-8 border border-slate-100">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="bg-indigo-100 text-indigo-700 font-bold px-3 py-1 rounded-full text-sm">Activity 4</span>
+                <h2 class="text-2xl font-bold text-slate-800">Thinking About the Future (First Conditional)</h2>
+            </div>
+            
+            <div class="bg-indigo-50 p-6 rounded-xl text-indigo-900 mb-8 border border-indigo-100">
+                <h3 class="font-bold text-lg mb-2">Jake's Big Plans</h3>
+                <p>Jake is a 14-year-old boy who is always thinking about his future. He has big plans for this year. If he passes all his final exams, his parents will buy him a new mountain bike. He is very excited! If he gets the bike, he will ride it to the mountains every weekend. However, he knows he needs to study. If he doesn't do his homework, he won't pass the exams. </p>
+            </div>
+
+            <p class="text-slate-600 mb-6 font-semibold">Complete the 12 sentences using the First Conditional. Type the missing verbs in the correct form (e.g. "will go", "doesn't study", "are").</p>
+
+            <div id="act4-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <!-- Generated by JS -->
+            </div>
+
+            <div class="flex justify-between items-center border-t border-slate-100 pt-6 mt-6">
+                <button onclick="prevPage()" class="px-6 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-lg transition-colors">Back</button>
+                <button id="btn-check-act4" onclick="checkAct4()" class="px-6 py-2 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-lg shadow-lg shadow-teal-500/30 transition-all"><i class="fas fa-check-circle mr-2"></i>Check Answers</button>
+                <button onclick="nextPage()" class="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-lg shadow-indigo-500/30 transition-all">Next <i class="fas fa-arrow-right ml-2"></i></button>
+            </div>
+        </div>
+
+        <!-- ACTIVITY 5: Reflection & Submit -->
+        <div id="page-5" class="page bg-white rounded-2xl shadow-xl p-8 border border-slate-100">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="bg-indigo-100 text-indigo-700 font-bold px-3 py-1 rounded-full text-sm">Activity 5</span>
+                <h2 class="text-2xl font-bold text-slate-800">Reflection</h2>
+            </div>
+            
+            <p class="text-slate-600 mb-4">Take a moment to reflect on what you learned in this unit. What topics did you understand well? What do you need to practice more? (This section is not graded but will be included in your PDF report).</p>
+
+            <textarea id="reflection-text" rows="6" class="w-full p-4 border-2 border-slate-200 rounded-xl focus:border-indigo-500 outline-none resize-none mb-8" placeholder="Type your reflection here..."></textarea>
+
+            <div class="bg-amber-50 border border-amber-200 p-6 rounded-xl mb-8 flex items-start gap-4">
+                <i class="fas fa-info-circle text-amber-500 text-2xl mt-1"></i>
+                <div>
+                    <h4 class="font-bold text-amber-800 mb-1">Ready to Submit?</h4>
+                    <p class="text-amber-700 text-sm">Make sure you have checked your answers in the previous activities. When you click submit, you will see your results, and a PDF will be generated for Mr. Rocha.</p>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center border-t border-slate-100 pt-6 mt-6">
+                <button onclick="prevPage()" class="px-6 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-lg transition-colors">Back</button>
+                <button onclick="submitWorksheet()" class="px-8 py-3 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white font-bold rounded-lg shadow-xl shadow-teal-500/40 transition-all text-lg flex items-center gap-2">
+                    <i class="fas fa-paper-plane"></i> Submit & Generate PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULTS PAGE -->
+        <div id="page-6" class="page bg-white rounded-2xl shadow-xl p-8 border border-slate-100">
+            <div class="text-center mb-8">
+                <div class="inline-block p-4 rounded-full bg-emerald-50 text-emerald-500 mb-4">
+                    <i class="fas fa-check-double text-5xl"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-slate-800 mb-2">Worksheet Completed!</h1>
+                <p class="text-slate-500">Here are your results. Your PDF is generating automatically...</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 flex flex-col justify-center items-center">
+                    <h3 class="text-lg font-bold text-slate-700 mb-4">Overall Score</h3>
+                    <div class="relative w-48 h-48">
+                        <canvas id="results-chart"></canvas>
+                        <div class="absolute inset-0 flex items-center justify-center flex-col">
+                            <span id="final-percentage" class="text-3xl font-bold text-slate-800">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-4 rounded-lg bg-white border border-slate-200 shadow-sm flex justify-between items-center">
+                        <span class="font-semibold text-slate-700">Act 1: Reading</span>
+                        <span id="score-act1" class="font-bold text-indigo-600">0/0</span>
+                    </div>
+                    <div class="p-4 rounded-lg bg-white border border-slate-200 shadow-sm flex justify-between items-center">
+                        <span class="font-semibold text-slate-700">Act 2: Scrambled Sentences</span>
+                        <span id="score-act2" class="font-bold text-indigo-600">0/0</span>
+                    </div>
+                    <div class="p-4 rounded-lg bg-white border border-slate-200 shadow-sm flex justify-between items-center">
+                        <span class="font-semibold text-slate-700">Act 3: News Report</span>
+                        <span id="score-act3" class="font-bold text-indigo-600">0/0</span>
+                    </div>
+                    <div class="p-4 rounded-lg bg-white border border-slate-200 shadow-sm flex justify-between items-center">
+                        <span class="font-semibold text-slate-700">Act 4: First Conditional</span>
+                        <span id="score-act4" class="font-bold text-indigo-600">0/0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-indigo-50 p-6 rounded-xl border border-indigo-100 text-center">
+                <h3 class="font-bold text-indigo-900 text-xl mb-2">Recommendations</h3>
+                <p id="feedback-text" class="text-indigo-800"></p>
+            </div>
+
+            <div class="mt-8 text-center" id="pdf-loading">
+                <i class="fas fa-spinner fa-spin text-teal-500 text-3xl mb-2"></i>
+                <p class="text-slate-500 font-semibold">Generating your colorful PDF report...</p>
+            </div>
+            
+            <div class="mt-8 text-center hidden" id="pdf-success">
+                <button onclick="downloadPDFAgain()" class="px-6 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition-colors">
+                    <i class="fas fa-download mr-2"></i> Download PDF Again
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        // --- DATA & STATE ---
+        const state = {
+            page: 0,
+            totalPages: 6,
+            studentInfo: { name: '', date: '' },
+            scores: { act1: 0, act2: 0, act3: 0, act4: 0 },
+            totals: { act1: 8, act2: 15, act3: 8, act4: 12 },
+            checked: { act1: false, act2: false, act3: false, act4: false },
+            userAnswers: { act1: {}, act2: {}, act3: {}, act4: {} },
+            feedback: ''
+        };
+
+        const data = {
+            act1: [
+                { q: "Why did Leo think English would be easy?", options: ["He read a lot of English books.", "He played games and watched movies in English.", "He lived in an English-speaking country.", "His parents taught him English."], answer: 1 },
+                { q: "What was Leo's main bad habit?", options: ["Talking in class", "Cheating on tests", "Procrastination", "Sleeping during class"], answer: 2 },
+                { q: "How did Leo feel when he got his first bad grades?", options: ["Happy and excited", "Overwhelmed and embarrassed", "Angry and violent", "He didn't care at all"], answer: 1 },
+                { q: "Which grammar tense did Leo struggle to understand?", options: ["Simple Past", "Future Continuous", "Present Perfect", "Past Perfect"], answer: 2 },
+                { q: "Who first noticed Leo's unusual behavior?", options: ["Mr. Rocha", "His classmates", "His best friend", "His parents"], answer: 3 },
+                { q: "What did Leo do to fix his problem?", options: ["He dropped the class.", "He asked Mr. Rocha for help.", "He paid someone to do his homework.", "He studied for 5 hours a day."], answer: 1 },
+                { q: "What specific strategy did Mr. Rocha suggest?", options: ["Read 20 minutes a day", "Watch more movies", "Memorize the dictionary", "Only study on weekends"], answer: 0 },
+                { q: "What is the main lesson Leo learned?", options: ["English is impossible.", "Video games help you pass.", "Hard work is more important than prior knowledge.", "Teachers always give bad grades."], answer: 2 }
+            ],
+            act2: [
+                "I have never played that new video game.",
+                "Have you ever broken a bone while skateboarding?",
+                "He has already finished his math homework.",
+                "We have not seen the new superhero movie yet.",
+                "Has your team won a soccer championship recently?",
+                "I have traveled to the beach with my family twice.",
+                "They have just bought tickets for the concert.",
+                "Have you ever tried coding your own website?",
+                "My best friend has not learned how to swim yet.",
+                "I have always wanted to learn to play the guitar.",
+                "Has he ever ridden a roller coaster at the theme park?",
+                "We have studied for three hours for the history test.",
+                "I have not spoken to her since last week.",
+                "Have you ever forgotten your lines in a school play?",
+                "He has recently joined the school basketball team."
+            ],
+            act3: [
+                { q: "The two crimes happened on different streets.", type: "TF", answer: "False" },
+                { q: "The police are certain the same person committed both crimes.", type: "TF", answer: "False" },
+                { q: "The mugging happened in the morning.", type: "TF", answer: "False" },
+                { q: "Sarah Jenkins was injured during the mugging.", type: "TF", answer: "False" },
+                { q: "The mugger was wearing a blue jacket.", type: "TF", answer: "Doesn't Say" },
+                { q: "The burglary happened while the family was awake.", type: "TF", answer: "False" },
+                { q: "The burglars stole jewelry from the Miller family.", type: "TF", answer: "Doesn't Say" },
+                { q: "The police are asking for security footage.", type: "TF", answer: "True" }
+            ],
+            act4: [
+                { pre: "If I", verb: "study", post: "hard, I will pass the test.", answer: ["study"] },
+                { pre: "If she comes to the party, I", verb: "be", post: "very happy.", answer: ["will be", "'ll be"] },
+                { pre: "We will go to the park if it", verb: "not rain", post: ".", answer: ["doesn't rain", "does not rain"] },
+                { pre: "If he", verb: "not hurry", post: ", he will miss the bus.", answer: ["doesn't hurry", "does not hurry"] },
+                { pre: "They", verb: "win", post: "the match if they play well.", answer: ["will win", "'ll win"] },
+                { pre: "If I get an allowance, I", verb: "buy", post: "a new game.", answer: ["will buy", "'ll buy"] },
+                { pre: "If you eat all that pizza, you", verb: "feel", post: "sick.", answer: ["will feel", "'ll feel"] },
+                { pre: "The teacher will be angry if we", verb: "be", post: "late.", answer: ["are"] },
+                { pre: "If my phone battery", verb: "die", post: ", I will use my charger.", answer: ["dies"] },
+                { pre: "I will call you if I", verb: "need", post: "help.", answer: ["need"] },
+                { pre: "If he practices guitar every day, he", verb: "improve", post: "quickly.", answer: ["will improve", "'ll improve"] },
+                { pre: "We", verb: "not go", post: "to the beach if it is cold.", answer: ["won't go", "will not go"] }
+            ]
+        };
+
+        // --- UTILS ---
+        function shuffle(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Text-to-speech not supported in this browser.");
+            }
+        }
+
+        // --- RENDERERS ---
+        function renderAct1() {
+            const container = document.getElementById('act1-questions');
+            container.innerHTML = '';
+            data.act1.forEach((item, qIndex) => {
+                // Create array of objects to shuffle options but keep track of correct answer
+                let optionsList = item.options.map((opt, i) => ({ text: opt, isCorrect: i === item.answer }));
+                optionsList = shuffle(optionsList);
+                
+                let html = `<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm" id="a1-qbox-${qIndex}">
+                    <p class="font-semibold text-slate-800 mb-3">${qIndex + 1}. ${item.q}</p>
+                    <div class="space-y-2">`;
+                
+                optionsList.forEach((opt, oIndex) => {
+                    const id = `a1-q${qIndex}-o${oIndex}`;
+                    const letter = String.fromCharCode(65 + oIndex); // A, B, C, D
+                    html += `
+                        <div class="relative flex items-center p-3 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors option-container">
+                            <input type="radio" name="a1-q${qIndex}" id="${id}" value="${opt.isCorrect}" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 border-gray-300">
+                            <label for="${id}" class="ml-3 block text-sm font-medium text-slate-700 w-full cursor-pointer flex items-start gap-2">
+                                <span class="font-bold text-indigo-500">${letter}.</span>
+                                <span class="act1-answer-text">${opt.text}</span>
+                            </label>
+                        </div>`;
+                });
+                html += `</div></div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        let act2State = [];
+        function renderAct2() {
+            const container = document.getElementById('act2-container');
+            container.innerHTML = '';
+            act2State = [];
+
+            data.act2.forEach((sentence, index) => {
+                let words = sentence.split(" ");
+                let shuffledWords = shuffle([...words]);
+                
+                act2State.push({
+                    correct: sentence,
+                    current: [],
+                    bank: shuffledWords
+                });
+
+                let html = `
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm" id="a2-qbox-${index}">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="font-bold text-slate-700">Sentence ${index + 1}</span>
+                        <div>
+                            <button onclick="speak('${sentence.replace(/'/g, "\\'")}')" class="text-teal-600 hover:bg-teal-100 p-2 rounded-full transition-colors" title="Listen">
+                                <i class="fas fa-volume-up"></i> Listen
+                            </button>
+                            <button onclick="resetAct2Sentence(${index})" class="text-slate-500 hover:bg-slate-200 p-2 rounded-full transition-colors ml-2" title="Reset">
+                                <i class="fas fa-undo"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Answer Box -->
+                    <div class="answer-box bg-white rounded-lg p-3 flex flex-wrap gap-2 mb-3" id="a2-ans-${index}"></div>
+                    
+                    <!-- Word Bank -->
+                    <div class="word-bank flex flex-wrap gap-2" id="a2-bank-${index}">
+                        ${shuffledWords.map((w, wIdx) => `<button onclick="moveWord2(${index}, ${wIdx}, 'bank')" class="word-btn bg-indigo-100 text-indigo-800 font-semibold py-1.5 px-3 rounded-lg border border-indigo-200 shadow-sm">${w}</button>`).join('')}
+                    </div>
+                </div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        function moveWord2(sIndex, wIndex, from) {
+            if(state.checked.act2) return;
+            
+            const sState = act2State[sIndex];
+            if(from === 'bank') {
+                const word = sState.bank.splice(wIndex, 1)[0];
+                sState.current.push(word);
+            } else {
+                const word = sState.current.splice(wIndex, 1)[0];
+                sState.bank.push(word);
+            }
+            updateAct2UI(sIndex);
+        }
+
+        function resetAct2Sentence(sIndex) {
+            if(state.checked.act2) return;
+            const sState = act2State[sIndex];
+            sState.bank = [...sState.bank, ...sState.current];
+            sState.current = [];
+            updateAct2UI(sIndex);
+        }
+
+        function updateAct2UI(sIndex) {
+            const ansBox = document.getElementById(`a2-ans-${sIndex}`);
+            const bankBox = document.getElementById(`a2-bank-${sIndex}`);
+            const sState = act2State[sIndex];
+            
+            ansBox.innerHTML = sState.current.map((w, i) => `<button onclick="moveWord2(${sIndex}, ${i}, 'ans')" class="word-btn bg-teal-500 text-white font-semibold py-1.5 px-3 rounded-lg shadow-sm">${w}</button>`).join('');
+            bankBox.innerHTML = sState.bank.map((w, i) => `<button onclick="moveWord2(${sIndex}, ${i}, 'bank')" class="word-btn bg-indigo-100 text-indigo-800 font-semibold py-1.5 px-3 rounded-lg border border-indigo-200 shadow-sm">${w}</button>`).join('');
+        }
+
+        function renderAct3() {
+            const container = document.getElementById('act3-questions');
+            container.innerHTML = '';
+            data.act3.forEach((item, qIndex) => {
+                let html = `<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4" id="a3-qbox-${qIndex}">
+                    <p class="font-medium text-slate-800 w-full md:w-2/3">${qIndex + 1}. ${item.q}</p>
+                    <div class="flex gap-2 w-full md:w-auto">`;
+                
+                ["True", "False", "Doesn't Say"].forEach((opt) => {
+                    const id = `a3-q${qIndex}-${opt.replace(/\s/g, '')}`;
+                    html += `
+                        <div class="flex-1">
+                            <input type="radio" name="a3-q${qIndex}" id="${id}" value="${opt}" class="hidden custom-radio">
+                            <label for="${id}" class="block text-center px-3 py-2 border border-slate-300 rounded-lg cursor-pointer text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors w-full">${opt}</label>
+                        </div>`;
+                });
+                html += `</div></div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        function renderAct4() {
+            const container = document.getElementById('act4-container');
+            container.innerHTML = '';
+            data.act4.forEach((item, qIndex) => {
+                let html = `
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col" id="a4-qbox-${qIndex}">
+                    <span class="text-xs font-bold text-slate-400 mb-1">Sentence ${qIndex + 1}</span>
+                    <p class="text-slate-800 font-medium leading-relaxed">
+                        ${item.pre} 
+                        <input type="text" id="a4-q${qIndex}" class="mx-1 border-b-2 border-indigo-300 focus:border-indigo-600 outline-none w-28 text-center text-indigo-700 font-bold bg-indigo-50/50" placeholder="(${item.verb})">
+                        ${item.post}
+                    </p>
+                </div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        // --- NAVIGATION & INIT ---
+        function init() {
+            renderAct1();
+            renderAct2();
+            renderAct3();
+            renderAct4();
+            
+            document.getElementById('student-date').valueAsDate = new Date();
+        }
+
+        function startActivity() {
+            const name = document.getElementById('student-name').value.trim();
+            const date = document.getElementById('student-date').value;
+            
+            if(!name || !date) {
+                alert("Please enter your name and select a date.");
+                return;
+            }
+            
+            state.studentInfo.name = name;
+            state.studentInfo.date = date;
+            document.getElementById('header-student-info').innerText = `${name} | ${date}`;
+            
+            nextPage();
+        }
+
+        function updateProgress() {
+            const progress = (state.page / state.totalPages) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+        }
+
+        function showPage(index) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(`page-${index}`).classList.add('active');
+            window.scrollTo(0, 0);
+            updateProgress();
+        }
+
+        function nextPage() {
+            if(state.page < state.totalPages) {
+                state.page++;
+                showPage(state.page);
+            }
+        }
+
+        function prevPage() {
+            if(state.page > 0) {
+                state.page--;
+                showPage(state.page);
+            }
+        }
+
+        // --- CHECKING ANSWERS ---
+        function markCorrect(elementId) {
+            const el = document.getElementById(elementId);
+            if(el) {
+                el.classList.add('bg-emerald-50', 'border-emerald-400');
+                el.innerHTML += `<i class="fas fa-check text-emerald-500 ml-2 float-right text-xl"></i>`;
+            }
+        }
+
+        function markIncorrect(elementId) {
+            const el = document.getElementById(elementId);
+            if(el) {
+                el.classList.add('bg-red-50', 'border-red-400');
+                el.innerHTML += `<i class="fas fa-times text-red-500 ml-2 float-right text-xl"></i>`;
+            }
+        }
+
+        function checkAct1() {
+            if(state.checked.act1) return;
+            state.checked.act1 = true;
+            let score = 0;
+            
+            data.act1.forEach((item, qIndex) => {
+                const selected = document.querySelector(`input[name="a1-q${qIndex}"]:checked`);
+                const qBoxId = `a1-qbox-${qIndex}`;
+                
+                document.querySelectorAll(`input[name="a1-q${qIndex}"]`).forEach(r => r.disabled = true);
+                
+                let answerText = "No answer";
+                if(selected) {
+                    answerText = selected.nextElementSibling.querySelector('.act1-answer-text').innerText;
+                    if(selected.value === "true") {
+                        score++;
+                        markCorrect(qBoxId);
+                    } else {
+                        markIncorrect(qBoxId);
+                    }
+                } else {
+                    markIncorrect(qBoxId);
+                }
+                state.userAnswers.act1[qIndex] = answerText;
+            });
+            
+            state.scores.act1 = score;
+            document.getElementById('btn-check-act1').disabled = true;
+            document.getElementById('btn-check-act1').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('btn-check-act1').innerText = `Checked (${score}/${data.act1.length})`;
+        }
+
+        function checkAct2() {
+            if(state.checked.act2) return;
+            state.checked.act2 = true;
+            let score = 0;
+
+            act2State.forEach((sState, index) => {
+                const userSentence = sState.current.join(" ");
+                const qBoxId = `a2-qbox-${index}`;
+                state.userAnswers.act2[index] = userSentence;
+
+                document.querySelectorAll(`#a2-ans-${index} .word-btn, #a2-bank-${index} .word-btn`).forEach(b => {
+                    b.classList.add('opacity-70', 'cursor-not-allowed');
+                });
+
+                if(userSentence === sState.correct) {
+                    score++;
+                    markCorrect(qBoxId);
+                } else {
+                    markIncorrect(qBoxId);
+                    const ansBox = document.getElementById(`a2-ans-${index}`);
+                    ansBox.innerHTML += `<div class="w-full mt-2 text-sm text-emerald-600 font-semibold"><i class="fas fa-arrow-right"></i> Correct: ${sState.correct}</div>`;
+                }
+            });
+
+            state.scores.act2 = score;
+            document.getElementById('btn-check-act2').disabled = true;
+            document.getElementById('btn-check-act2').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('btn-check-act2').innerText = `Checked (${score}/${data.act2.length})`;
+        }
+
+        function checkAct3() {
+            if(state.checked.act3) return;
+            state.checked.act3 = true;
+            let score = 0;
+
+            data.act3.forEach((item, qIndex) => {
+                const selected = document.querySelector(`input[name="a3-q${qIndex}"]:checked`);
+                const qBoxId = `a3-qbox-${qIndex}`;
+                
+                document.querySelectorAll(`input[name="a3-q${qIndex}"]`).forEach(r => r.disabled = true);
+                
+                let answerText = "No answer";
+                if(selected) {
+                    answerText = selected.value;
+                    if(selected.value === item.answer) {
+                        score++;
+                        markCorrect(qBoxId);
+                    } else {
+                        markIncorrect(qBoxId);
+                    }
+                } else {
+                    markIncorrect(qBoxId);
+                }
+                
+                state.userAnswers.act3[qIndex] = answerText;
+                
+                if(!selected || selected.value !== item.answer) {
+                    document.getElementById(qBoxId).innerHTML += `<div class="mt-2 text-sm text-emerald-600 font-semibold w-full text-right"><i class="fas fa-check"></i> Answer: ${item.answer}</div>`;
+                }
+            });
+
+            state.scores.act3 = score;
+            document.getElementById('btn-check-act3').disabled = true;
+            document.getElementById('btn-check-act3').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('btn-check-act3').innerText = `Checked (${score}/${data.act3.length})`;
+        }
+
+        function checkAct4() {
+            if(state.checked.act4) return;
+            state.checked.act4 = true;
+            let score = 0;
+
+            data.act4.forEach((item, qIndex) => {
+                const inputEl = document.getElementById(`a4-q${qIndex}`);
+                const userText = inputEl.value.trim().toLowerCase();
+                const qBoxId = `a4-qbox-${qIndex}`;
+                
+                inputEl.disabled = true;
+                inputEl.classList.add('bg-slate-100');
+                
+                state.userAnswers.act4[qIndex] = userText;
+
+                if(item.answer.includes(userText)) {
+                    score++;
+                    markCorrect(qBoxId);
+                    inputEl.classList.add('text-emerald-600');
+                } else {
+                    markIncorrect(qBoxId);
+                    inputEl.classList.add('text-red-500');
+                    document.getElementById(qBoxId).innerHTML += `<div class="mt-2 text-sm text-emerald-600 font-semibold"><i class="fas fa-check"></i> Correct: ${item.answer[0]}</div>`;
+                }
+            });
+
+            state.scores.act4 = score;
+            document.getElementById('btn-check-act4').disabled = true;
+            document.getElementById('btn-check-act4').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('btn-check-act4').innerText = `Checked (${score}/${data.act4.length})`;
+        }
+
+        // --- SUBMIT & PDF GENERATION ---
+        function submitWorksheet() {
+            if(!state.checked.act1) checkAct1();
+            if(!state.checked.act2) checkAct2();
+            if(!state.checked.act3) checkAct3();
+            if(!state.checked.act4) checkAct4();
+
+            state.reflectionText = document.getElementById('reflection-text').value;
+
+            const totalScore = state.scores.act1 + state.scores.act2 + state.scores.act3 + state.scores.act4;
+            const totalQuestions = state.totals.act1 + state.totals.act2 + state.totals.act3 + state.totals.act4;
+            const percentage = Math.round((totalScore / totalQuestions) * 100);
+
+            document.getElementById('final-percentage').innerText = `${percentage}%`;
+            document.getElementById('score-act1').innerText = `${state.scores.act1}/${state.totals.act1}`;
+            document.getElementById('score-act2').innerText = `${state.scores.act2}/${state.totals.act2}`;
+            document.getElementById('score-act3').innerText = `${state.scores.act3}/${state.totals.act3}`;
+            document.getElementById('score-act4').innerText = `${state.scores.act4}/${state.totals.act4}`;
+
+            let feedback = "Great effort! Review your mistakes and keep practicing.";
+            if(percentage >= 90) feedback = "Excellent work! You have mastered these concepts.";
+            else if(percentage >= 70) feedback = "Good job! You have a solid understanding, but review the items you missed.";
+            else if(percentage < 50) feedback = "It looks like you struggled a bit. Don't worry! Review the lessons and ask Mr. Rocha for help.";
+            
+            state.feedback = feedback;
+            document.getElementById('feedback-text').innerText = feedback;
+
+            renderChart(percentage);
+            nextPage();
+            generatePDF(percentage, totalScore, totalQuestions, feedback);
+        }
+
+        function renderChart(percentage) {
+            const ctx = document.getElementById('results-chart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Correct', 'Incorrect'],
+                    datasets: [{
+                        data: [percentage, 100 - percentage],
+                        backgroundColor: ['#10b981', '#f1f5f9'],
+                        borderWidth: 0,
+                        cutout: '75%'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                    animation: { duration: 0 } 
+                }
+            });
+        }
+
+        function buildPDFContent(percentage, totalScore, totalQuestions, feedback) {
+            // Generates raw HTML string for the PDF library to process directly.
+            // This prevents issues with rendering hidden elements on the screen.
+            return `
+            <div style="padding: 40px; font-family: 'Inter', sans-serif; color: #1e293b; background: white; width: 800px; box-sizing: border-box;">
+                
+                <!-- PDF HEADER -->
+                <div style="background-color: #25D366; color: white; padding: 15px; text-align: center; font-weight: bold; font-size: 18px; border-radius: 8px; margin-bottom: 20px;">
+                    Send PDF results by WhatsApp to Mr. Rocha to get credit: 33-3497-1997
+                </div>
+
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <h1 style="color: #4338ca; margin: 0; font-size: 28px;">Mr. Rocha's English Class</h1>
+                    <h2 style="color: #64748b; margin: 5px 0 0 0; font-size: 20px;">Review Activities Report</h2>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #e2e8f0; padding-bottom: 20px; margin-bottom: 30px;">
+                    <div>
+                        <p style="margin:0; font-size: 14px; color: #64748b;">Student Name</p>
+                        <p style="margin:0; font-size: 20px; font-weight: bold;">${state.studentInfo.name}</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="margin:0; font-size: 14px; color: #64748b;">Date</p>
+                        <p style="margin:0; font-size: 20px; font-weight: bold;">${state.studentInfo.date}</p>
+                    </div>
+                </div>
+
+                <!-- OVERALL RESULTS -->
+                <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 30px; display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <h3 style="margin: 0 0 10px 0; color: #334155;">Final Score</h3>
+                        <p style="font-size: 48px; font-weight: bold; color: ${percentage >= 70 ? '#10b981' : '#f59e0b'}; margin: 0;">${percentage}%</p>
+                        <p style="color: #64748b; margin: 5px 0 0 0;">${totalScore} / ${totalQuestions} Correct</p>
+                    </div>
+                    <div style="width: 250px;">
+                        <div style="margin-bottom: 5px; font-size: 12px; font-weight: bold;">Act 1: ${state.scores.act1}/${state.totals.act1}</div>
+                        <div style="background: #e2e8f0; height: 10px; border-radius: 5px; margin-bottom: 10px;"><div style="background: #4f46e5; height: 10px; border-radius: 5px; width: ${(state.scores.act1/state.totals.act1)*100}%"></div></div>
+                        
+                        <div style="margin-bottom: 5px; font-size: 12px; font-weight: bold;">Act 2: ${state.scores.act2}/${state.totals.act2}</div>
+                        <div style="background: #e2e8f0; height: 10px; border-radius: 5px; margin-bottom: 10px;"><div style="background: #0ea5e9; height: 10px; border-radius: 5px; width: ${(state.scores.act2/state.totals.act2)*100}%"></div></div>
+                        
+                        <div style="margin-bottom: 5px; font-size: 12px; font-weight: bold;">Act 3: ${state.scores.act3}/${state.totals.act3}</div>
+                        <div style="background: #e2e8f0; height: 10px; border-radius: 5px; margin-bottom: 10px;"><div style="background: #8b5cf6; height: 10px; border-radius: 5px; width: ${(state.scores.act3/state.totals.act3)*100}%"></div></div>
+                        
+                        <div style="margin-bottom: 5px; font-size: 12px; font-weight: bold;">Act 4: ${state.scores.act4}/${state.totals.act4}</div>
+                        <div style="background: #e2e8f0; height: 10px; border-radius: 5px;"><div style="background: #f43f5e; height: 10px; border-radius: 5px; width: ${(state.scores.act4/state.totals.act4)*100}%"></div></div>
+                    </div>
+                </div>
+
+                <!-- RECOMMENDATIONS / FEEDBACK -->
+                <div style="background-color: #eef2ff; border: 1px solid #c7d2fe; border-radius: 12px; padding: 20px; margin-bottom: 30px;">
+                    <h3 style="margin: 0 0 10px 0; color: #3730a3;">Recommendations</h3>
+                    <p style="color: #312e81; margin: 0; font-size: 16px;">${feedback}</p>
+                </div>
+
+                <!-- DETAILED ANSWERS -->
+                <h3 style="color: #4f46e5; border-bottom: 2px solid #e0e7ff; padding-bottom: 5px;">Activity 1: Reading Responses</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px;">
+                    ${data.act1.map((item, i) => {
+                        const correctStr = item.options[item.answer];
+                        const userAns = state.userAnswers.act1[i];
+                        const isCorrect = correctStr === userAns;
+                        return `
+                        <tr style="border-bottom: 1px solid #f1f5f9;">
+                            <td style="padding: 10px; width: 50%;"><strong>Q:</strong> ${item.q}</td>
+                            <td style="padding: 10px; color: ${isCorrect ? '#10b981' : '#ef4444'};"><strong>Ans:</strong> ${userAns || 'None'} ${isCorrect ? '✅' : '❌ (Correct: '+correctStr+')'}</td>
+                        </tr>`;
+                    }).join('')}
+                </table>
+
+                <div style="page-break-before: always;"></div>
+
+                <h3 style="color: #4f46e5; border-bottom: 2px solid #e0e7ff; padding-bottom: 5px; margin-top:30px;">Activity 2: Present Perfect Scramble</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px;">
+                    ${data.act2.map((correctStr, i) => {
+                        const userAns = state.userAnswers.act2[i];
+                        const isCorrect = correctStr === userAns;
+                        return `
+                        <tr style="border-bottom: 1px solid #f1f5f9;">
+                            <td style="padding: 10px; color: ${isCorrect ? '#10b981' : '#ef4444'};">
+                                <div><strong>Your Answer:</strong> ${userAns || '[Blank]'} ${isCorrect ? '✅' : '❌'}</div>
+                                ${!isCorrect ? `<div style="color: #64748b; font-size:12px; margin-top:4px;"><strong>Correct:</strong> ${correctStr}</div>` : ''}
+                            </td>
+                        </tr>`;
+                    }).join('')}
+                </table>
+
+                <h3 style="color: #4f46e5; border-bottom: 2px solid #e0e7ff; padding-bottom: 5px; margin-top:30px;">Activity 3: News Report (T/F/DS)</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px;">
+                    ${data.act3.map((item, i) => {
+                        const userAns = state.userAnswers.act3[i];
+                        const isCorrect = item.answer === userAns;
+                        return `
+                        <tr style="border-bottom: 1px solid #f1f5f9;">
+                            <td style="padding: 10px; width: 60%;">${item.q}</td>
+                            <td style="padding: 10px; color: ${isCorrect ? '#10b981' : '#ef4444'};">
+                                <strong>Ans:</strong> ${userAns || 'None'} ${isCorrect ? '✅' : '❌ (Correct: '+item.answer+')'}
+                            </td>
+                        </tr>`;
+                    }).join('')}
+                </table>
+
+                <div style="page-break-before: always;"></div>
+
+                <h3 style="color: #4f46e5; border-bottom: 2px solid #e0e7ff; padding-bottom: 5px; margin-top:30px;">Activity 4: First Conditional</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px;">
+                    ${data.act4.map((item, i) => {
+                        const userAns = state.userAnswers.act4[i];
+                        const isCorrect = item.answer.includes(userAns);
+                        const fullSentence = `${item.pre} <u>${userAns || '____'}</u> ${item.post}`;
+                        const fullCorrect = `${item.pre} <u>${item.answer[0]}</u> ${item.post}`;
+                        return `
+                        <tr style="border-bottom: 1px solid #f1f5f9;">
+                            <td style="padding: 10px; color: ${isCorrect ? '#10b981' : '#ef4444'};">
+                                <div>${fullSentence} ${isCorrect ? '✅' : '❌'}</div>
+                                ${!isCorrect ? `<div style="color: #64748b; font-size:12px; margin-top:4px;"><strong>Correct:</strong> ${fullCorrect}</div>` : ''}
+                            </td>
+                        </tr>`;
+                    }).join('')}
+                </table>
+
+                <!-- REFLECTION -->
+                <div style="background-color: #f0fdfa; border: 1px solid #ccfbf1; border-radius: 12px; padding: 20px; margin-top: 30px;">
+                    <h3 style="margin: 0 0 10px 0; color: #0f766e;">Student Reflection</h3>
+                    <p style="color: #334155; font-style: italic; white-space: pre-wrap; margin: 0;">"${state.reflectionText || 'No reflection provided.'}"</p>
+                </div>
+
+            </div>
+            `;
+        }
+
+        function generatePDF(percentage, totalScore, totalQuestions, feedback) {
+            const htmlContent = buildPDFContent(percentage, totalScore, totalQuestions, feedback);
+            const opt = {
+                margin:       0,
+                filename:     `${state.studentInfo.name.replace(/\s+/g, '_')}_Review_Activities_Results.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+
+            setTimeout(() => {
+                html2pdf().set(opt).from(htmlContent).save().then(() => {
+                    document.getElementById('pdf-loading').classList.add('hidden');
+                    document.getElementById('pdf-success').classList.remove('hidden');
+                }).catch(err => {
+                    console.error("PDF generation error", err);
+                    alert("There was an error generating the PDF. Please try again.");
+                    document.getElementById('pdf-loading').classList.add('hidden');
+                    document.getElementById('pdf-success').classList.remove('hidden');
+                });
+            }, 1000);
+        }
+
+        function downloadPDFAgain() {
+            document.getElementById('pdf-loading').classList.remove('hidden');
+            document.getElementById('pdf-success').classList.add('hidden');
+            
+            const totalScore = state.scores.act1 + state.scores.act2 + state.scores.act3 + state.scores.act4;
+            const totalQuestions = state.totals.act1 + state.totals.act2 + state.totals.act3 + state.totals.act4;
+            const percentage = Math.round((totalScore / totalQuestions) * 100);
+            
+            generatePDF(percentage, totalScore, totalQuestions, state.feedback);
+        }
+
+        // Initialize App
+        window.onload = init;
+
+    </script>
+</body>
+</html>
